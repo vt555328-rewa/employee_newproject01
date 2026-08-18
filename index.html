@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- ================================= -->
+    <!-- HEADER -->
+    <!-- ================================= -->
+
+    <header class="header">
+
+        <div class="container">
+
+            <h1>Employee Management System</h1>
+
+            <p>Manage your employees easily</p>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================================= -->
+    <!-- MAIN -->
+    <!-- ================================= -->
+
+    <main class="container">
+
+
+        <!-- ================================= -->
+        <!-- EMPLOYEE FORM -->
+        <!-- ================================= -->
+
+        <section class="form-section">
+
+            <h2>Add Employee</h2>
+
+
+            <form id="employeeForm">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Employee Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter employee name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <select
+                        id="department"
+                        name="department"
+                        required
+                    >
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option value="IT">
+                            IT
+                        </option>
+
+                        <option value="HR">
+                            HR
+                        </option>
+
+                        <option value="Finance">
+                            Finance
+                        </option>
+
+                        <option value="Marketing">
+                            Marketing
+                        </option>
+
+                        <option value="Sales">
+                            Sales
+                        </option>
+
+                        <option value="Operations">
+                            Operations
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- POSITION -->
+
+                <div class="form-group">
+
+                    <label for="position">
+                        Position
+                    </label>
+
+                    <select
+                        id="position"
+                        name="position"
+                        required
+                    >
+
+                        <option value="">
+                            Select Position
+                        </option>
+
+                        <option value="Manager">
+                            Manager
+                        </option>
+
+                        <option value="Developer">
+                            Developer
+                        </option>
+
+                        <option value="Designer">
+                            Designer
+                        </option>
+
+                        <option value="Accountant">
+                            Accountant
+                        </option>
+
+                        <option value="HR Executive">
+                            HR Executive
+                        </option>
+
+                        <option value="Sales Executive">
+                            Sales Executive
+                        </option>
+
+                        <option value="Team Leader">
+                            Team Leader
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- SALARY -->
+
+                <div class="form-group">
+
+                    <label for="salary">
+                        Salary
+                    </label>
+
+                    <input
+                        type="number"
+                        id="salary"
+                        name="salary"
+                        placeholder="Enter salary"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- BUTTON -->
+
+                <div class="form-buttons">
+
+                    <button
+                        type="submit"
+                        class="add-btn"
+                    >
+                        Add Employee
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="reset-btn"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- EMPLOYEE LIST -->
+        <!-- ================================= -->
+
+        <section class="employee-section">
+
+
+            <div class="employee-header">
+
+                <h2>Employee List</h2>
+
+
+                <!-- SEARCH -->
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search employee..."
+                >
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- TABLE -->
+            <!-- ================================= -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Email</th>
+
+                            <th>Phone</th>
+
+                            <th>Department</th>
+
+                            <th>Position</th>
+
+                            <th>Salary</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- VERY IMPORTANT -->
+                    <!-- JavaScript puts employees here -->
+
+                    <tbody id="employeeTable">
+
+                        <tr>
+
+                            <td
+                                colspan="8"
+                                class="empty"
+                            >
+                                Loading employees...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================================= -->
+    <!-- FOOTER -->
+    <!-- ================================= -->
+
+    <footer>
+
+        <p>
+            Employee Management System
+        </p>
+
+    </footer>
+
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
